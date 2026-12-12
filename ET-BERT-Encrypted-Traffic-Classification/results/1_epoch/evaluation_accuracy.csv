@@ -1,0 +1,3 @@
+Dataset,Reported Accuracy,Correct Predictions,Total Samples,Accuracy (%)
+Validation,0.8046,46804,58171,80.45933540767737
+Test,0.8042,46780,58171,80.4180777363291
