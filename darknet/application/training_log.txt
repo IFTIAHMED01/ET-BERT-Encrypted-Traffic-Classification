@@ -1,0 +1,67 @@
+Batch size:  64
+The number of training instances: 113228
+2 GPUs are available. Let's use them.
+Start training.
+
+  0%|          | 0/2 [00:00<?, ?it/s]/usr/local/lib/python3.13/dist-packages/torch/autograd/function.py:596: UserWarning: Was asked to gather along dimension 0, but all input tensors were scalars; will instead unsqueeze and return a vector.
+  return super().apply(*args, **kwargs)  # type: ignore[misc]
+Epoch id: 1, Training steps: 100, Avg loss: 1.492
+Epoch id: 1, Training steps: 200, Avg loss: 0.730
+Epoch id: 1, Training steps: 300, Avg loss: 0.616
+Epoch id: 1, Training steps: 400, Avg loss: 0.557
+Epoch id: 1, Training steps: 500, Avg loss: 0.490
+Epoch id: 1, Training steps: 600, Avg loss: 0.420
+Epoch id: 1, Training steps: 700, Avg loss: 0.360
+Epoch id: 1, Training steps: 800, Avg loss: 0.324
+Epoch id: 1, Training steps: 900, Avg loss: 0.324
+Epoch id: 1, Training steps: 1000, Avg loss: 0.310
+Epoch id: 1, Training steps: 1100, Avg loss: 0.295
+Epoch id: 1, Training steps: 1200, Avg loss: 0.280
+Epoch id: 1, Training steps: 1300, Avg loss: 0.283
+Epoch id: 1, Training steps: 1400, Avg loss: 0.275
+Epoch id: 1, Training steps: 1500, Avg loss: 0.269
+Epoch id: 1, Training steps: 1600, Avg loss: 0.252
+Epoch id: 1, Training steps: 1700, Avg loss: 0.254
+Acc. (Correct/Total): 0.8979 (12685/14128) 
+
+ 50%|█████     | 1/2 [37:45<37:45, 2265.75s/it]Epoch id: 2, Training steps: 100, Avg loss: 0.427
+Epoch id: 2, Training steps: 200, Avg loss: 0.245
+Epoch id: 2, Training steps: 300, Avg loss: 0.231
+Epoch id: 2, Training steps: 400, Avg loss: 0.233
+Epoch id: 2, Training steps: 500, Avg loss: 0.237
+Epoch id: 2, Training steps: 600, Avg loss: 0.227
+Epoch id: 2, Training steps: 700, Avg loss: 0.217
+Epoch id: 2, Training steps: 800, Avg loss: 0.217
+Epoch id: 2, Training steps: 900, Avg loss: 0.216
+Epoch id: 2, Training steps: 1000, Avg loss: 0.208
+Epoch id: 2, Training steps: 1100, Avg loss: 0.223
+Epoch id: 2, Training steps: 1200, Avg loss: 0.210
+Epoch id: 2, Training steps: 1300, Avg loss: 0.223
+Epoch id: 2, Training steps: 1400, Avg loss: 0.218
+Epoch id: 2, Training steps: 1500, Avg loss: 0.217
+Epoch id: 2, Training steps: 1600, Avg loss: 0.202
+Epoch id: 2, Training steps: 1700, Avg loss: 0.207
+Acc. (Correct/Total): 0.9056 (12794/14128) 
+
+100%|██████████| 2/2 [1:15:43<00:00, 2272.85s/it]
+100%|██████████| 2/2 [1:15:43<00:00, 2271.78s/it]
+Test set evaluation.
+Confusion matrix:
+tensor([[1664,    2,   16,    1,    5,    4,    4,  166],
+        [  12, 3193,   14,    3,  100,    0,    4,   79],
+        [   5,    1,  912,  159,   11,    0,   72,    3],
+        [   2,    2,   37,  278,   20,    0,   11,    1],
+        [  10,   40,    7,    5,  942,    0,    4,   23],
+        [   6,    3,    4,    1,    5, 4942,    0,    0],
+        [   0,    1,  134,  117,    6,    0,  263,    0],
+        [  63,   23,   17,    2,   36,    0,    6,  733]])
+Report precision, recall, and f1:
+Label 0: 0.894, 0.944, 0.918
+Label 1: 0.938, 0.978, 0.957
+Label 2: 0.784, 0.799, 0.792
+Label 3: 0.792, 0.491, 0.606
+Label 4: 0.914, 0.837, 0.874
+Label 5: 0.996, 0.999, 0.998
+Label 6: 0.505, 0.723, 0.594
+Label 7: 0.833, 0.729, 0.778
+Acc. (Correct/Total): 0.9120 (12927/14174) 

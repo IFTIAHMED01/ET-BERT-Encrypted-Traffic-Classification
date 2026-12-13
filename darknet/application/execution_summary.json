@@ -1,0 +1,15 @@
+{
+    "task": "application",
+    "classes": 8,
+    "training_samples": 113228,
+    "validation_samples": 14128,
+    "testing_samples": 14174,
+    "epochs": 2,
+    "batch_size": 64,
+    "sequence_length": 160,
+    "elapsed_seconds": 4777.970006551001,
+    "elapsed_hours": 1.3272138907086113,
+    "model_size_mib": 504.12435245513916,
+    "return_code": 0,
+    "model_path": "/kaggle/working/ET-BERT/models/application_finetuned_model.bin"
+}

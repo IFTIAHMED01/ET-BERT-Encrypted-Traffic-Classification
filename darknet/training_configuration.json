@@ -1,0 +1,35 @@
+{
+    "training_configuration": {
+        "epochs_num": 2,
+        "batch_size": 64,
+        "seq_length": 160,
+        "learning_rate": 2e-05,
+        "embedding": "word_pos_seg",
+        "encoder": "transformer",
+        "mask": "fully_visible",
+        "tokenizer": "bert",
+        "pooling": "first",
+        "optimizer": "adamw",
+        "scheduler": "linear",
+        "warmup": 0.1,
+        "seed": 7,
+        "report_steps": 100
+    },
+    "classification_tasks": {
+        "traffic": {
+            "classes": 4,
+            "dataset_dir": "/kaggle/working/ET-BERT/datasets/darknet2020/traffic",
+            "output_model": "/kaggle/working/ET-BERT/models/traffic_finetuned_model.bin",
+            "results_dir": "/kaggle/working/ET-BERT/results/traffic"
+        },
+        "application": {
+            "classes": 8,
+            "dataset_dir": "/kaggle/working/ET-BERT/datasets/darknet2020/application",
+            "output_model": "/kaggle/working/ET-BERT/models/application_finetuned_model.bin",
+            "results_dir": "/kaggle/working/ET-BERT/results/application"
+        }
+    },
+    "training_samples_per_task": 113228,
+    "steps_per_epoch": 1770,
+    "combined_training_steps": 7080
+}
