@@ -4,7 +4,9 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-red)
 ![Kaggle](https://img.shields.io/badge/Platform-Kaggle-20BEFF)
 ![CUDA](https://img.shields.io/badge/GPU-CUDA-green)
-![Status](https://img.shields.io/badge/Experiments-Completed-success)
+![Status](https://img.shields.io/badge/Experiments-2%20Completed-success)
+
+**[Phase 1 notebook](notebooks/ET_BERT_1_Epoch.ipynb) · [Phase 2 notebook](notebooks/ET_BERT_2_Epochs.ipynb) · [Results](#9-experimental-results) · [Visualizations](#10-performance-visualizations)**
 
 ## 1. Project Overview
 
@@ -12,7 +14,7 @@ This project investigates the effectiveness of ET-BERT, a
 pretrained transformer-based deep learning model, for
 encrypted network traffic classification.
 
-The experiment uses the original CSTNET-TLS 1.3 dataset,
+Both experiments use the original CSTNET-TLS 1.3 dataset,
 pretrained ET-BERT model, vocabulary, and classification
 implementation provided by the original authors.
 
@@ -23,6 +25,11 @@ a reproducible experimental workflow.
 The one-epoch baseline achieved **80.42% test accuracy** and **80.76% weighted F1-score**. The two-epoch experiment achieved **88.22% test accuracy** and **88.34% weighted F1-score**, improving test accuracy by **7.80 percentage points** and reducing classification errors by **39.85%** across 120 traffic classes.
 
 **Author:** Ifti Ahmed
+
+| Experiment | Test accuracy | Weighted F1 | Runtime |
+|---|---:|---:|---:|
+| Phase 1 — [One epoch](notebooks/ET_BERT_1_Epoch.ipynb) | 80.42% | 80.76% | 2.41 h |
+| Phase 2 — [Two epochs](notebooks/ET_BERT_2_Epochs.ipynb) | **88.22%** | **88.34%** | 4.82 h |
 
 ## 2. Project Highlights
 
@@ -87,10 +94,10 @@ dataset for fine-tuning.
 
 ### Dataset Comparison
 
-| Dataset | Total Samples |
-|---|---:|
-| Packet-level | 581,709 |
-| Flow-level | 46,372 |
+| Dataset | Training | Validation | Testing | Total |
+|---|---:|---:|---:|---:|
+| Packet-level (selected) | 465,367 | 58,171 | 58,171 | 581,709 |
+| Flow-level | 37,097 | 4,638 | 4,637 | 46,372 |
 
 ### Selected Dataset Distribution
 
@@ -170,7 +177,7 @@ packet-level training dataset.
 
 ## 9. Experimental Results
 
-### Comparative Performance
+### 9.1 Comparative Performance
 
 | Evaluation Metric | 1 Epoch | 2 Epochs |
 |---|---:|---:|
@@ -185,7 +192,7 @@ packet-level training dataset.
 | Reported Training Loss Reduction | 81.93% | 91.04% |
 | Model Execution Time | 2.41 hours | 4.82 hours |
 
-### Test Classification Summary
+### 9.2 Test Classification Summary
 
 | Metric | 1 Epoch | 2 Epochs |
 |---|---:|---:|
@@ -195,7 +202,7 @@ packet-level training dataset.
 
 The two-epoch run correctly classified 4,539 additional test samples, reducing errors by 39.85% relative to the baseline. Weighted F1 improved by 7.58 percentage points. The recorded model execution time approximately doubled.
 
-### Training Loss Analysis
+### 9.3 Training Loss Analysis
 
 | Metric | 1 Epoch | 2 Epochs |
 |---|---:|---:|
@@ -207,75 +214,118 @@ The percentage reduction compares the first and last reported training loss aver
 
 Both runs started independently from the original pretrained checkpoint. The total learning-rate schedule and warmup duration differed with the epoch count; the two-epoch run was not a continuation of the one-epoch baseline.
 
+### 9.4 Validation Progression
+
+| Run | After epoch 1 | After epoch 2 |
+|---|---:|---:|
+| Phase 1 | 80.46% | — |
+| Phase 2 | 82.00% | 88.26% |
+
+Within Phase 2, validation accuracy increased by 6.26 percentage points. The two configurations share the same original dataset splits and initialization, but their learning-rate schedules differ. The comparison therefore measures the observed performance of the two configurations, not the isolated causal effect of adding an epoch.
+
 ## 10. Performance Visualizations
 
-### 10.1 One-Epoch Experiment
+Both phases are documented below. Each figure links directly to its corresponding PNG file.
 
-#### Training Loss Curve
+### 10.1 Phase 1: One-Epoch Experiment (7 Figures)
 
-![Training Loss Curve](visualizations/1_epoch/training_loss_curve.png)
+#### 10.1.1 Training Loss Curve
 
-#### Validation and Test Accuracy
+![Phase 1 — Training Loss Curve](visualizations/1_epoch/training_loss_curve.png)
 
-![Validation and Test Accuracy](visualizations/1_epoch/accuracy_comparison.png)
+The first and final reported average losses were 4.814 and 0.870, respectively (81.93% reduction).
 
-#### Classification Metrics
+#### 10.1.2 Validation and Test Accuracy
 
-![Classification Metrics](visualizations/1_epoch/classification_metrics.png)
+![Phase 1 — Validation and Test Accuracy](visualizations/1_epoch/accuracy_comparison.png)
 
-#### Normalized Confusion Matrix
+Validation accuracy was 80.46% and test accuracy was 80.42%.
 
-![Normalized Confusion Matrix](visualizations/1_epoch/confusion_matrix_heatmap.png)
+#### 10.1.3 Classification Metrics
 
-#### Per-Class F1-Scores
+![Phase 1 — Classification Metrics](visualizations/1_epoch/classification_metrics.png)
 
-![Per-Class F1-Scores](visualizations/1_epoch/per_class_f1_scores.png)
+Macro F1 was 80.57% and weighted F1 was 80.76%.
 
-#### Top 10 Performing Classes
+#### 10.1.4 Normalized Confusion Matrix
 
-![Top 10 Performing Classes](visualizations/1_epoch/top_10_classes.png)
+![Phase 1 — Normalized Confusion Matrix](visualizations/1_epoch/confusion_matrix_heatmap.png)
 
-#### Bottom 10 Performing Classes
+The 120-class matrix reveals correct classifications along the diagonal and confusion between classes off the diagonal.
 
-![Bottom 10 Performing Classes](visualizations/1_epoch/bottom_10_classes.png)
+#### 10.1.5 Per-Class F1-Scores
 
-### 10.2 Two-Epoch Experiment
+![Phase 1 — Per-Class F1-Scores](visualizations/1_epoch/per_class_f1_scores.png)
 
-#### Training Loss Curve
+73 of 120 classes reached an F1-score of at least 80%.
 
-![Training Loss Curve](visualizations/2_epochs/training_loss_curve.png)
+#### 10.1.6 Top 10 Performing Classes
 
-#### Validation and Test Accuracy
+![Phase 1 — Top 10 Performing Classes](visualizations/1_epoch/top_10_classes.png)
 
-![Validation and Test Accuracy](visualizations/2_epochs/accuracy_comparison.png)
+The strongest class reached an F1-score of 98.80%.
 
-#### Classification Metrics
+#### 10.1.7 Bottom 10 Performing Classes
 
-![Classification Metrics](visualizations/2_epochs/classification_metrics.png)
+![Phase 1 — Bottom 10 Performing Classes](visualizations/1_epoch/bottom_10_classes.png)
 
-#### Normalized Confusion Matrix
+The lowest F1-score was 32.48%; five classes scored below 50%.
 
-![Normalized Confusion Matrix](visualizations/2_epochs/confusion_matrix_heatmap.png)
+### 10.2 Phase 2: Two-Epoch Experiment (9 Figures)
 
-#### Per-Class F1-Scores
+#### 10.2.1 Training Loss Curve
 
-![Per-Class F1-Scores](visualizations/2_epochs/per_class_f1_scores.png)
+![Phase 2 — Training Loss Curve](visualizations/2_epochs/training_loss_curve.png)
 
-#### Top 10 Performing Classes
+The reported loss declined from 4.821 to 0.432 across two epochs (91.04% reduction); the lowest recorded average was 0.412.
 
-![Top 10 Performing Classes](visualizations/2_epochs/top_10_classes.png)
+#### 10.2.2 Validation and Test Accuracy
 
-#### Bottom 10 Performing Classes
+![Phase 2 — Validation and Test Accuracy](visualizations/2_epochs/accuracy_comparison.png)
 
-![Bottom 10 Performing Classes](visualizations/2_epochs/bottom_10_classes.png)
+Final validation accuracy was 88.26% and test accuracy was 88.22%.
 
-#### Validation Accuracy Progression
+#### 10.2.3 Classification Metrics
 
-![Validation Accuracy Progression](visualizations/2_epochs/validation_accuracy_progression.png)
+![Phase 2 — Classification Metrics](visualizations/2_epochs/classification_metrics.png)
 
-#### Experimental Comparison
+Macro F1 reached 88.26% and weighted F1 reached 88.34%, indicating improvements in both class-averaged and support-weighted performance.
 
-![Experimental Comparison](visualizations/2_epochs/experiment_comparison.png)
+#### 10.2.4 Normalized Confusion Matrix
+
+![Phase 2 — Normalized Confusion Matrix](visualizations/2_epochs/confusion_matrix_heatmap.png)
+
+The normalized matrix shows the distribution of predictions for each true class after two epochs. It supports class-level error analysis.
+
+#### 10.2.5 Per-Class F1-Scores
+
+![Phase 2 — Per-Class F1-Scores](visualizations/2_epochs/per_class_f1_scores.png)
+
+103 of 120 classes reached an F1-score of at least 80%, compared with 73 in Phase 1.
+
+#### 10.2.6 Top 10 Performing Classes
+
+![Phase 2 — Top 10 Performing Classes](visualizations/2_epochs/top_10_classes.png)
+
+Class 74 achieved the highest F1-score, 99.20%.
+
+#### 10.2.7 Bottom 10 Performing Classes
+
+![Phase 2 — Bottom 10 Performing Classes](visualizations/2_epochs/bottom_10_classes.png)
+
+The lowest F1-score improved to 58.40% (class 100), and no class scored below 50%.
+
+#### 10.2.8 Validation Accuracy Progression
+
+![Phase 2 — Validation Accuracy Progression](visualizations/2_epochs/validation_accuracy_progression.png)
+
+Validation accuracy increased from 82.00% to 88.26% within Phase 2.
+
+#### 10.2.9 One-Epoch vs. Two-Epoch Comparison
+
+![Phase 2 — One-Epoch vs. Two-Epoch Comparison](visualizations/2_epochs/experiment_comparison.png)
+
+The two-epoch configuration improved test accuracy by 7.80 percentage points and weighted F1 by 7.58 percentage points, while recorded execution time approximately doubled.
 
 ## 11. Key Findings
 
@@ -298,16 +348,54 @@ Both runs started independently from the original pretrained checkpoint. The tot
 ```text
 ET-BERT-Encrypted-Traffic-Classification/
 ├── README.md
+├── .gitignore
 ├── THIRD_PARTY_LICENSES.txt
 ├── notebooks/
 │   ├── ET_BERT_1_Epoch.ipynb
 │   └── ET_BERT_2_Epochs.ipynb
 ├── results/
-│   ├── 1_epoch/       # 10 result files
-│   └── 2_epochs/      # 11 result files
+│   ├── 1_epoch/
+│   │   ├── confusion_matrix
+│   │   ├── confusion_matrix.csv
+│   │   ├── evaluation_accuracy.csv
+│   │   ├── experiment_summary.csv
+│   │   ├── experiment_summary.json
+│   │   ├── normalized_confusion_matrix.csv
+│   │   ├── overall_metrics.csv
+│   │   ├── per_class_metrics.csv
+│   │   ├── training_log.txt
+│   │   └── training_loss.csv
+│   └── 2_epochs/
+│       ├── confusion_matrix
+│       ├── confusion_matrix.csv
+│       ├── evaluation_accuracy.csv
+│       ├── experiment_comparison.csv
+│       ├── experiment_summary.csv
+│       ├── experiment_summary.json
+│       ├── normalized_confusion_matrix.csv
+│       ├── overall_metrics.csv
+│       ├── per_class_metrics.csv
+│       ├── training_log.txt
+│       └── training_loss.csv
 └── visualizations/
-    ├── 1_epoch/       # 7 PNG figures
-    └── 2_epochs/      # 9 PNG figures
+    ├── 1_epoch/
+    │   ├── accuracy_comparison.png
+    │   ├── bottom_10_classes.png
+    │   ├── classification_metrics.png
+    │   ├── confusion_matrix_heatmap.png
+    │   ├── per_class_f1_scores.png
+    │   ├── top_10_classes.png
+    │   └── training_loss_curve.png
+    └── 2_epochs/
+        ├── accuracy_comparison.png
+        ├── bottom_10_classes.png
+        ├── classification_metrics.png
+        ├── confusion_matrix_heatmap.png
+        ├── experiment_comparison.png
+        ├── per_class_f1_scores.png
+        ├── top_10_classes.png
+        ├── training_loss_curve.png
+        └── validation_accuracy_progression.png
 ```
 
 The result directories contain training logs, raw and normalized confusion matrices, loss and accuracy records, class-level and overall metrics, and experiment summaries. The two-epoch directory additionally includes a comparative metrics CSV.
@@ -334,9 +422,9 @@ The result directories contain training logs, raw and normalized confusion matri
 
 The training workflow automates original dataset acquisition, preprocessing, model setup and fine-tuning. The evaluation workflow uses the generated training log and confusion matrix to calculate metrics and export visualizations.
 
-### Two-Epoch Artifact Provenance
+### Two-Epoch Artifact Provenance and Reproducibility
 
-The two-epoch training run completed in Kaggle committed Version 5 ([training outputs](https://www.kaggle.com/code/iftiahmed2638030050/et-bert-original-dataset-experiment-2-epochs/output?scriptVersionId=382014289)). Evaluation was performed separately on CPU. The consolidated saved Kaggle version restores the original result files and a loadable reconstructed checkpoint from a private artifact backup; this backup was not used as training data. The reconstructed checkpoint is not claimed to be byte-identical to the original.
+The two-epoch training run completed in Kaggle committed Version 5 ([training outputs](https://www.kaggle.com/code/iftiahmed2638030050/et-bert-original-dataset-experiment-2-epochs/output?scriptVersionId=382014289)). Evaluation was performed separately on CPU. The consolidated Kaggle version preserves the original training and evaluation outputs and restores physical artifacts from a private backup. The reconstructed checkpoint loaded successfully; byte-for-byte equivalence was not established. The backup was not used for training.
 
 The published CSV, JSON and PNG files can be inspected without access to the private backup. For a fresh run, the evaluation code automatically prioritizes newly generated files under `/kaggle/working/ET-BERT/results`. No manually attached artifact dataset is required when training completes successfully. The code also supports an archived notebook fallback or an explicit `ET_BERT_ARTIFACT_ROOT` override pointing to a directory containing `results/training_log.txt` and `results/confusion_matrix`. The consolidated notebook has not been independently rerun end to end, and public access to the saved Kaggle version with its attached private backup has not been verified.
 
@@ -347,6 +435,15 @@ distribution considerations.
 Exact execution time and numerical results may vary
 depending on hardware, software versions, and GPU
 operation determinism.
+
+### Notebook and Result Access
+
+| Experiment | Notebook | Metrics | Figures |
+|---|---|---|---|
+| Phase 1 | [Notebook](notebooks/ET_BERT_1_Epoch.ipynb) | [Results](results/1_epoch/) | [Visualizations](visualizations/1_epoch/) |
+| Phase 2 | [Notebook](notebooks/ET_BERT_2_Epochs.ipynb) | [Results](results/2_epochs/) | [Visualizations](visualizations/2_epochs/) |
+
+The [original Phase 2 Kaggle training run](https://www.kaggle.com/code/iftiahmed2638030050/et-bert-original-dataset-experiment-2-epochs/output?scriptVersionId=382014289) is provided for provenance; access may depend on Kaggle permissions.
 
 ## 14. Independent Contributions
 
