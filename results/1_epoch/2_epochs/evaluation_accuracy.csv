@@ -1,4 +1,0 @@
-Evaluation Stage,Reported Accuracy,Correct,Total,Accuracy (%)
-Epoch 1 Validation,0.82,47699,58171,81.9979027350398
-Epoch 2 Validation,0.8826,51342,58171,88.26047343177872
-Final Test,0.8822,51319,58171,88.22093483006996
