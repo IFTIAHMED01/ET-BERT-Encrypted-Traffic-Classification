@@ -1,0 +1,4 @@
+Reported_Accuracy,Correct,Total,Stage,Accuracy
+0.9807,13855,14128,Validation Epoch 1,0.9806766704416761
+0.9841,13903,14128,Validation Epoch 2,0.9840741789354474
+0.9856,13970,14174,Testing,0.9856074502610414

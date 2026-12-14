@@ -1,0 +1,89 @@
+{
+    "project": "ET-BERT Darknet Classification",
+    "author": "Ifti Ahmed",
+    "dataset": "CIC-Darknet2020",
+    "repository_commit": "d59470624acd11405f9e88da650cf3bf65521e9a",
+    "original_dataset_records": 141531,
+    "excluded_malformed_records": 1,
+    "retained_samples": 141530,
+    "training_samples": 113228,
+    "validation_samples": 14128,
+    "testing_samples": 14174,
+    "numerical_features": 64,
+    "decimal_precision": 6,
+    "sequence_length": 160,
+    "epochs_per_task": 2,
+    "batch_size": 64,
+    "learning_rate": 2e-05,
+    "oversampling": false,
+    "combined_execution_hours": 2.652031122267778,
+    "runtime_scope": "Combined original classification task execution durations, excluding notebook preparation and artifact recovery",
+    "four_hour_execution_target_met": true,
+    "original_artifacts_verified": 13,
+    "evaluation_csv_files_verified": 13,
+    "total_visualizations": 15,
+    "original_successful_training_tasks": 2,
+    "models_available_in_current_session": 2,
+    "model_artifact_status": {
+        "traffic": {
+            "original_training_successful": true,
+            "available_in_current_session": true,
+            "current_model_size_bytes": 528599581,
+            "verification": "Present and non-empty"
+        },
+        "application": {
+            "original_training_successful": true,
+            "available_in_current_session": true,
+            "current_model_size_bytes": 528612697,
+            "verification": "Present and non-empty"
+        }
+    },
+    "evaluation_source": "Original saved GPU training logs, confusion matrices and execution metadata",
+    "preprocessing_metadata_source": "Recorded configuration of the original experiment",
+    "classification_results": {
+        "traffic": {
+            "Task": "traffic",
+            "Classes": 4,
+            "Training_Samples": 113228,
+            "Validation_Samples": 14128,
+            "Testing_Samples": 14174,
+            "Epochs": 2,
+            "Accuracy": 0.9856074502610414,
+            "Macro_Precision": 0.9796191300209665,
+            "Macro_Recall": 0.9626546666402668,
+            "Macro_F1": 0.9707247090633264,
+            "Weighted_Precision": 0.9857557776660468,
+            "Weighted_Recall": 0.9856074502610414,
+            "Weighted_F1": 0.9855856920677316,
+            "Correct_Predictions": 13970,
+            "Incorrect_Predictions": 204,
+            "Runtime_Hours": 1.3248172315591666
+        },
+        "application": {
+            "Task": "application",
+            "Classes": 8,
+            "Training_Samples": 113228,
+            "Validation_Samples": 14128,
+            "Testing_Samples": 14174,
+            "Epochs": 2,
+            "Accuracy": 0.9120220121348948,
+            "Macro_Precision": 0.8319002709212218,
+            "Macro_Recall": 0.8126499451445806,
+            "Macro_F1": 0.8146653993020833,
+            "Weighted_Precision": 0.9140110230998236,
+            "Weighted_Recall": 0.9120220121348948,
+            "Weighted_F1": 0.9105457061471652,
+            "Correct_Predictions": 12927,
+            "Incorrect_Predictions": 1247,
+            "Runtime_Hours": 1.3272138907086113
+        }
+    },
+    "limitations": [
+        "Flow statistics encoded as hexadecimal sequences.",
+        "Representation differs from original packet inputs.",
+        "Original imbalanced class distributions retained.",
+        "Original preprocessing removed exact encoded-input overlap across partitions.",
+        "Capture-level independence not established.",
+        "CPU evaluation reconstructs aggregate metrics from saved confusion matrices rather than performing fresh model inference."
+    ]
+}
