@@ -7,7 +7,7 @@
 ![Status](https://img.shields.io/badge/ET--BERT%20Runs-4%20Completed-success)
 ![Feature Analysis](https://img.shields.io/badge/Feature%20Analysis-Completed-success)
 
-**[Phase 1 notebook](notebooks/ET_BERT_1_Epoch.ipynb) · [Phase 2 notebook](notebooks/ET_BERT_2_Epochs.ipynb) · [Darknet notebook](https://www.kaggle.com/code/iftiahmed2638030050/et-bert-darknet-classification?scriptVersionId=382508243) · [Feature analysis on Kaggle](https://www.kaggle.com/code/iftiahmed2638030050/et-bert-darknet-feature-importance-analysis) · [Results](#9-experimental-results) · [Visualizations](#10-performance-visualizations)**
+**[Phase 1 notebook](notebooks/ET_BERT_1_Epoch.ipynb) · [Phase 2 notebook](notebooks/ET_BERT_2_Epochs.ipynb) · [Darknet notebook](https://www.kaggle.com/code/iftiahmed2638030050/et-bert-darknet-classification?scriptVersionId=382508243) · [Feature analysis on Kaggle](https://www.kaggle.com/code/iftiahmed2638030050/et-bert-darknet-feature-importance-analysis) · [Feature Engineering](#96-darknet-feature-engineering-results) · [Results](#9-experimental-results) · [Visualizations](#10-performance-visualizations)**
 
 ## 1. Project Overview
 
@@ -17,15 +17,15 @@ encrypted network traffic classification.
 
 The project comprises four fine-tuning runs across two datasets: two packet-level CSTNET-TLS 1.3 experiments and two CIC-Darknet2020 flow-statistics classification tasks. All use the original pretrained ET-BERT model, vocabulary and classifier implementation, with task-specific preprocessing.
 
-The primary objective is to evaluate classification
-performance under limited fine-tuning while maintaining
-a reproducible experimental workflow.
+The primary objectives are to evaluate classification performance under limited fine-tuning, investigate informative numerical flow features using classical machine learning, and maintain reproducible experimental workflows.
 
 The one-epoch baseline achieved **80.42% test accuracy** and **80.76% weighted F1-score**. The two-epoch experiment achieved **88.22% test accuracy** and **88.34% weighted F1-score**, improving test accuracy by **7.80 percentage points** and reducing classification errors by **39.85%** across 120 traffic classes.
 
 The Darknet extension achieved **98.56% traffic classification accuracy** across four classes and **91.20% application classification accuracy** across eight classes. These are separate tasks with different label spaces and input representations, not directly comparable benchmarks.
 
-A complementary CPU-based Darknet feature importance study uses Mutual Information and Random Forest to select 10 features per task from 79 numerical candidates (87.34% dimensionality reduction). The study is independent of ET-BERT fine-tuning. [Kaggle notebook](https://www.kaggle.com/code/iftiahmed2638030050/et-bert-darknet-feature-importance-analysis) · [GitHub notebook](notebooks/et-bert-darknet-feature-importance-analysis.ipynb) · [Feature analysis results](#17-darknet-feature-importance-analysis).
+A complementary CPU-based Darknet feature importance study uses Mutual Information and Random Forest to select 10 features per task from 79 numerical candidates (87.34% dimensionality reduction). The study is independent of ET-BERT fine-tuning. [Kaggle notebook](https://www.kaggle.com/code/iftiahmed2638030050/et-bert-darknet-feature-importance-analysis) · [GitHub notebook](notebooks/et-bert-darknet-feature-importance-analysis.ipynb) · [Feature analysis results](#96-darknet-feature-engineering-results).
+
+**Feature engineering at a glance:** 141,530 records · 79 → 64 → 10 features per task · 87.34% dimensionality reduction · 98.57% / 90.36% Random Forest validation accuracy (all 64 usable features).
 
 **Author:** Ifti Ahmed
 
@@ -136,6 +136,8 @@ The Darknet extension uses a [Kaggle mirror](https://www.kaggle.com/datasets/pet
 
 Both Darknet tasks use the same retained records and partitions. Traffic labels are Non-Tor, NonVPN, Tor and VPN. Application labels are Audio-Streaming, Browsing, Chat, Email, File-Transfer, P2P, VOIP and Video-Streaming.
 
+The partition counts above apply to ET-BERT fine-tuning. The separate CPU feature engineering study uses 113,201 training, 14,167 validation and 14,162 test records from the same retained dataset (see Section 7).
+
 ## 6. Experimental Environment
 
 | Component | Configuration |
@@ -149,6 +151,8 @@ Both Darknet tasks use the same retained records and partitions. Traffic labels 
 | GPU Memory | Approximately 15 GB per GPU |
 | Training Precision | FP32 |
 | NumPy | 2.1.3 |
+
+The environment table above describes the GPU experiments. The separate CPU feature engineering environment is documented in Section 13.
 
 ## 7. Experimental Methodology
 
@@ -189,6 +193,14 @@ repository commit:
 The original classifier implementation was retained,
 except for a minor filesystem path adjustment required
 for compatibility with the Kaggle environment.
+
+### Darknet Feature Engineering Methodology
+
+This independent classical machine learning study uses the same CIC-Darknet2020 mirror and 141,530 valid records, but a separate joint-label stratified group split (seed 7): 113,201 training, 14,167 validation and 14,162 test records. Identical raw feature vectors are grouped before splitting (117,013 groups). Identifiers and labels are excluded from predictors. Fifteen constant features are removed from 79 numerical candidates; median imputation is fitted on training data only.
+
+Pearson correlation (absolute threshold 0.95) is used to diagnose redundancy. All 64 usable features are retained for initial ranking. Mutual Information (three neighbors, discrete-feature mask) and Random Forest impurity importance are computed using training data only. Two Random Forest classifiers use 100 trees, maximum depth 20, minimum leaf size 2, balanced class weights, square-root feature sampling and four CPU workers. The final ranking averages MI and RF ranks equally, with MI rank as the first tie-breaker. Ten features are selected independently per task.
+
+[Feature engineering notebook on Kaggle](https://www.kaggle.com/code/iftiahmed2638030050/et-bert-darknet-feature-importance-analysis) · [GitHub notebook](notebooks/et-bert-darknet-feature-importance-analysis.ipynb)
 
 ## 8. Training Configuration
 
@@ -277,9 +289,44 @@ Within Phase 2, validation accuracy increased by 6.26 percentage points. The two
 
 Combined GPU task execution time was 2.652 hours, excluding other notebook stages. The lower application macro F1 reflects uneven class-level performance, notably Email and VOIP. See [combined metrics](darknet/combined_metrics.csv), [traffic metrics](darknet/traffic/per_class_metrics.csv) and [application metrics](darknet/application/per_class_metrics.csv).
 
+### 9.6 Darknet Feature Engineering Results
+
+**[Kaggle notebook](https://www.kaggle.com/code/iftiahmed2638030050/et-bert-darknet-feature-importance-analysis) · [GitHub notebook](notebooks/et-bert-darknet-feature-importance-analysis.ipynb) · [All analytical results](feature_analysis/results/) · [Feature engineering figures](#104-darknet-feature-engineering-visualizations-14-figures)**
+
+#### Random Forest validation results
+
+| Metric | Traffic | Application |
+|---|---:|---:|
+| Validation accuracy | 98.57% | 90.36% |
+| Macro F1 | 96.84% | 81.20% |
+| Weighted F1 | 98.57% | 90.59% |
+| Balanced accuracy | 96.34% | 83.00% |
+| Training time (saved run) | 14.38 s | 18.10 s |
+
+These results use all 64 usable features, not the selected subsets. They are validation metrics, not ET-BERT test metrics, and the different partitions preclude a controlled direct comparison. [Full validation metrics](feature_analysis/results/random_forest_validation_metrics.csv).
+
+#### Final feature selection
+
+| Rank | Traffic | Application |
+|---:|---|---|
+| 1 | Packet Length Mean | Dst Port |
+| 2 | Average Packet Size | Idle Max |
+| 3 | FWD Init Win Bytes | Src Port |
+| 4 | Flow IAT Max | Idle Mean |
+| 5 | Flow IAT Min | Flow IAT Max |
+| 6 | Idle Max | Idle Min |
+| 7 | Flow Duration | Flow Duration |
+| 8 | Flow IAT Mean | Fwd Packets/s |
+| 9 | Total Length of Fwd Packet | Flow IAT Mean |
+| 10 | Fwd Packets/s | Fwd IAT Max |
+
+The five shared features are Flow Duration, Flow IAT Max, Flow IAT Mean, Fwd Packets/s and Idle Max. The selected subsets retain 10 of 64 usable features (84.38% reduction), or 10 of 79 original numerical candidates (87.34% reduction). One highly correlated pair remains in the traffic subset and two in the application subset.
+
+[Traffic ranking](feature_analysis/results/traffic_combined_feature_ranking.csv) · [Application ranking](feature_analysis/results/application_combined_feature_ranking.csv) · [Selection summary](feature_analysis/results/feature_selection_summary.csv) · [Shared features](feature_analysis/results/selected_feature_overlap.csv)
+
 ## 10. Performance Visualizations
 
-All experiments are documented below. Each figure links directly to its corresponding PNG file.
+All four fine-tuning runs and the independent feature engineering study are documented below. Each figure links directly to its corresponding PNG file.
 
 ### 10.1 Phase 1: One-Epoch Experiment (7 Figures)
 
@@ -449,6 +496,64 @@ The two-epoch configuration improved test accuracy by 7.80 percentage points and
 
 The tasks share records but predict different labels; the figure is descriptive, not a controlled comparison of model quality.
 
+### 10.4 Darknet Feature Engineering Visualizations (14 Figures)
+
+#### Application Class Distribution
+
+![Application Class Distribution](feature_analysis/visualizations/application_class_distribution.png)
+
+#### Application Combined Top 10 Ranking
+
+![Application Combined Top 10 Ranking](feature_analysis/visualizations/application_combined_top_10_ranking.png)
+
+#### Application MI–RF Rank Comparison
+
+![Application MI–RF Rank Comparison](feature_analysis/visualizations/application_mi_rf_rank_comparison.png)
+
+#### Application Mutual Information Top 10
+
+![Application Mutual Information Top 10](feature_analysis/visualizations/application_mutual_information_top_10.png)
+
+#### Application Random Forest Top 10
+
+![Application Random Forest Top 10](feature_analysis/visualizations/application_random_forest_top_10.png)
+
+#### Application Selected Feature Heatmap
+
+![Application Selected Feature Heatmap](feature_analysis/visualizations/application_selected_feature_heatmap.png)
+
+#### Feature Correlation Heatmap
+
+![Feature Correlation Heatmap](feature_analysis/visualizations/feature_correlation_heatmap.png)
+
+#### Top Correlated Feature Pairs
+
+![Top Correlated Feature Pairs](feature_analysis/visualizations/top_correlated_feature_pairs.png)
+
+#### Traffic Class Distribution
+
+![Traffic Class Distribution](feature_analysis/visualizations/traffic_class_distribution.png)
+
+#### Traffic Combined Top 10 Ranking
+
+![Traffic Combined Top 10 Ranking](feature_analysis/visualizations/traffic_combined_top_10_ranking.png)
+
+#### Traffic MI–RF Rank Comparison
+
+![Traffic MI–RF Rank Comparison](feature_analysis/visualizations/traffic_mi_rf_rank_comparison.png)
+
+#### Traffic Mutual Information Top 10
+
+![Traffic Mutual Information Top 10](feature_analysis/visualizations/traffic_mutual_information_top_10.png)
+
+#### Traffic Random Forest Top 10
+
+![Traffic Random Forest Top 10](feature_analysis/visualizations/traffic_random_forest_top_10.png)
+
+#### Traffic Selected Feature Heatmap
+
+![Traffic Selected Feature Heatmap](feature_analysis/visualizations/traffic_selected_feature_heatmap.png)
+
 ## 11. Key Findings
 
 | Class-Level Metric | 1 Epoch | 2 Epochs |
@@ -466,6 +571,13 @@ The tasks share records but predict different labels; the figure is descriptive,
 - The results support the effectiveness of pretrained traffic representations under the tested configurations, with a trade-off between performance and computational cost.
 
 The Darknet experiments extend the workflow to flow-statistics inputs and demonstrate high traffic classification accuracy, with more challenging application-level classification. Macro and weighted F1 should be considered together because of class imbalance.
+
+### Feature engineering findings
+
+- Packet Length Mean and Average Packet Size lead the traffic consensus ranking; destination port and Idle Max lead the application ranking.
+- Five shared features describe flow timing, duration and packet rate; the two top-10 lists contain 15 distinct features.
+- Selecting 10 features per task reduces dimensionality by 87.34% relative to 79 numerical candidates (84.38% relative to 64 usable features).
+- Random Forest validation accuracy reaches 98.57% for traffic and 90.36% for application using all 64 usable features. Reduced-subset predictive performance remains untested.
 
 ## 12. Repository Structure
 
@@ -542,14 +654,14 @@ The result directories contain training logs, raw and normalized confusion matri
 
 ## 13. Reproducing the Experiment
 
-### Prerequisites
+### Prerequisites for GPU fine-tuning
 
 - Kaggle account
 - GPU-enabled notebook environment
 - Internet access
 - Sufficient GPU quota and storage
 
-### Instructions
+### GPU fine-tuning instructions
 
 1. Download the [one-epoch notebook](notebooks/ET_BERT_1_Epoch.ipynb) or [two-epoch notebook](notebooks/ET_BERT_2_Epochs.ipynb).
 2. Import the notebook into Kaggle.
@@ -583,6 +695,12 @@ The original GPU run completed both training tasks. The [final saved Kaggle Vers
 For fresh training, enable dual T4 GPUs and internet access and execute the training workflow sequentially. For evaluation only, use the optional artifact recovery cell and Sections 9–10 on CPU. Recovery retrieves the original 13 artifacts from the repository's root `darknet/` directory. CPU evaluation reconstructs aggregate metrics from saved confusion matrices, not fresh model inference.
 
 The two restored Darknet checkpoints matched the original file sizes and CRC32 checksums (traffic: `19D396CF`; application: `ECBC3D5F`). The saved [Kaggle Output tab](https://www.kaggle.com/code/iftiahmed2638030050/et-bert-darknet-classification/output?scriptVersionId=382508243) contains both checkpoints, 44 result files and the results ZIP. Public access to this Darknet version has not yet been independently verified. The large model files are not stored in GitHub; the inventory includes their Kaggle-session paths.
+
+### CPU-based feature engineering reproduction
+
+Open the [Kaggle notebook](https://www.kaggle.com/code/iftiahmed2638030050/et-bert-darknet-feature-importance-analysis) or import the [GitHub notebook](notebooks/et-bert-darknet-feature-importance-analysis.ipynb), set accelerator to None, enable internet and execute Save & Run All. The author completed a fresh CPU run and verified the saved outputs. The original results archive contains 47 files, including six reduced partition datasets. GitHub contains 41 analytical artifacts (25 CSV tables, one JSON summary, one inventory and 14 PNG figures); the six reduced datasets are intentionally omitted pending redistribution considerations. See the [experiment summary](feature_analysis/results/final_experiment_summary.json) and [artifact inventory](feature_analysis/results/artifact_inventory.csv).
+
+Environment: Python 3.13.18, NumPy 2.1.3, pandas 2.3.3, scikit-learn 1.6.1, Matplotlib 3.10 and Seaborn 0.13.2. No GPU or ET-BERT checkpoint is required for this separate analysis.
 
 ### Notebook and Result Access
 
@@ -642,6 +760,10 @@ are credited to their respective authors.
 - CSTNET class-level analysis uses numerical class identifiers.
 - Independent replication has not yet been conducted.
 
+### Feature engineering limitations
+
+Feature importance is dataset-specific and may favor high-cardinality or correlated predictors. Port features may encode dataset-specific shortcuts. Grouping identical raw vectors does not establish capture-level independence. The top-10 subsets have not been evaluated for predictive performance. This is not an explanation of ET-BERT internal feature importance and does not modify or retrain ET-BERT. Future work includes reduced-subset evaluation, permutation importance and cross-dataset validation.
+
 ### Planned Future Work
 
 - Conduct a three-epoch fine-tuning experiment.
@@ -687,112 +809,7 @@ MIT License. All original research, architecture, dataset,
 and pretrained model contributions belong to their
 respective authors.
 
-This repository documents independent fine-tuning and evaluation experiments based on the original work.
-
-## 17. Darknet Feature Importance Analysis
-
-**[Run or view on Kaggle](https://www.kaggle.com/code/iftiahmed2638030050/et-bert-darknet-feature-importance-analysis) · [GitHub notebook](notebooks/et-bert-darknet-feature-importance-analysis.ipynb) · [Results](feature_analysis/results/) · [Visualizations](feature_analysis/visualizations/)**
-
-### 17.1 Methodology and data preparation
-
-This independent classical machine learning study uses the same CIC-Darknet2020 mirror and 141,530 valid records, but a separate joint-label stratified group split (seed 7): 113,201 training, 14,167 validation and 14,162 test records. Identical raw feature vectors are grouped before splitting (117,013 groups). Identifiers and labels are excluded from predictors. Fifteen constant features are removed from 79 numerical candidates; median imputation is fitted on training data only.
-
-Pearson correlation (absolute threshold 0.95) is used to diagnose redundancy. All 64 usable features are retained for initial ranking. Mutual Information (three neighbors, discrete-feature mask) and Random Forest impurity importance are computed using training data only. Two Random Forest classifiers use 100 trees, maximum depth 20, minimum leaf size 2, balanced class weights, square-root feature sampling and four CPU workers. The final ranking averages MI and RF ranks equally, with MI rank as the first tie-breaker. Ten features are selected independently per task.
-
-### 17.2 Random Forest validation results
-
-| Metric | Traffic | Application |
-|---|---:|---:|
-| Validation accuracy | 98.57% | 90.36% |
-| Macro F1 | 96.84% | 81.20% |
-| Weighted F1 | 98.57% | 90.59% |
-| Balanced accuracy | 96.34% | 83.00% |
-| Training time (saved run) | 14.38 s | 18.10 s |
-
-These results use all 64 usable features, not the selected subsets. They are validation metrics, not ET-BERT test metrics, and the different partitions preclude a controlled direct comparison. [Full validation metrics](feature_analysis/results/random_forest_validation_metrics.csv).
-
-### 17.3 Final feature selection
-
-| Rank | Traffic | Application |
-|---:|---|---|
-| 1 | Packet Length Mean | Dst Port |
-| 2 | Average Packet Size | Idle Max |
-| 3 | FWD Init Win Bytes | Src Port |
-| 4 | Flow IAT Max | Idle Mean |
-| 5 | Flow IAT Min | Flow IAT Max |
-| 6 | Idle Max | Idle Min |
-| 7 | Flow Duration | Flow Duration |
-| 8 | Flow IAT Mean | Fwd Packets/s |
-| 9 | Total Length of Fwd Packet | Flow IAT Mean |
-| 10 | Fwd Packets/s | Fwd IAT Max |
-
-The five shared features are Flow Duration, Flow IAT Max, Flow IAT Mean, Fwd Packets/s and Idle Max. The selected subsets retain 10 of 64 usable features (84.38% reduction), or 10 of 79 original numerical candidates (87.34% reduction). One highly correlated pair remains in the traffic subset and two in the application subset.
-
-[Traffic ranking](feature_analysis/results/traffic_combined_feature_ranking.csv) · [Application ranking](feature_analysis/results/application_combined_feature_ranking.csv) · [Selection summary](feature_analysis/results/feature_selection_summary.csv) · [Shared features](feature_analysis/results/selected_feature_overlap.csv)
-
-### 17.4 Visualizations (14 figures)
-
-#### Application Class Distribution
-
-![Application Class Distribution](feature_analysis/visualizations/application_class_distribution.png)
-
-#### Application Combined Top 10 Ranking
-
-![Application Combined Top 10 Ranking](feature_analysis/visualizations/application_combined_top_10_ranking.png)
-
-#### Application Mi Rf Rank Comparison
-
-![Application Mi Rf Rank Comparison](feature_analysis/visualizations/application_mi_rf_rank_comparison.png)
-
-#### Application Mutual Information Top 10
-
-![Application Mutual Information Top 10](feature_analysis/visualizations/application_mutual_information_top_10.png)
-
-#### Application Random Forest Top 10
-
-![Application Random Forest Top 10](feature_analysis/visualizations/application_random_forest_top_10.png)
-
-#### Application Selected Feature Heatmap
-
-![Application Selected Feature Heatmap](feature_analysis/visualizations/application_selected_feature_heatmap.png)
-
-#### Feature Correlation Heatmap
-
-![Feature Correlation Heatmap](feature_analysis/visualizations/feature_correlation_heatmap.png)
-
-#### Top Correlated Feature Pairs
-
-![Top Correlated Feature Pairs](feature_analysis/visualizations/top_correlated_feature_pairs.png)
-
-#### Traffic Class Distribution
-
-![Traffic Class Distribution](feature_analysis/visualizations/traffic_class_distribution.png)
-
-#### Traffic Combined Top 10 Ranking
-
-![Traffic Combined Top 10 Ranking](feature_analysis/visualizations/traffic_combined_top_10_ranking.png)
-
-#### Traffic Mi Rf Rank Comparison
-
-![Traffic Mi Rf Rank Comparison](feature_analysis/visualizations/traffic_mi_rf_rank_comparison.png)
-
-#### Traffic Mutual Information Top 10
-
-![Traffic Mutual Information Top 10](feature_analysis/visualizations/traffic_mutual_information_top_10.png)
-
-#### Traffic Random Forest Top 10
-
-![Traffic Random Forest Top 10](feature_analysis/visualizations/traffic_random_forest_top_10.png)
-
-#### Traffic Selected Feature Heatmap
-
-![Traffic Selected Feature Heatmap](feature_analysis/visualizations/traffic_selected_feature_heatmap.png)
-
-### 17.5 Reproduction and limitations
-
-Open the [Kaggle notebook](https://www.kaggle.com/code/iftiahmed2638030050/et-bert-darknet-feature-importance-analysis) or import the [GitHub notebook](notebooks/et-bert-darknet-feature-importance-analysis.ipynb), set accelerator to None, enable internet and execute Save & Run All. The author completed a fresh CPU run and verified the saved outputs. The original results archive contains 47 files, including six reduced partition datasets. GitHub contains 41 analytical artifacts (25 CSV tables, one JSON summary, one inventory and 14 PNG figures); the six reduced datasets are intentionally omitted pending redistribution considerations. See the [experiment summary](feature_analysis/results/final_experiment_summary.json) and [artifact inventory](feature_analysis/results/artifact_inventory.csv).
-
-Feature importance is dataset-specific and may favor high-cardinality or correlated predictors. Port features may encode dataset-specific shortcuts. Grouping identical raw vectors does not establish capture-level independence. The top-10 subsets have not been evaluated for predictive performance. This is not an explanation of ET-BERT internal feature importance and does not modify or retrain ET-BERT. Future work includes reduced-subset evaluation, permutation importance and cross-dataset validation.
+This repository documents independent fine-tuning, evaluation and classical feature engineering experiments based on the original work.
 
 ---
 
