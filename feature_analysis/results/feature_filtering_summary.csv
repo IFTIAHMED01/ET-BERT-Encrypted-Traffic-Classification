@@ -1,0 +1,80 @@
+Feature,Status
+Src Port,Retained
+Dst Port,Retained
+Protocol,Retained
+Flow Duration,Retained
+Total Fwd Packet,Retained
+Total Bwd packets,Retained
+Total Length of Fwd Packet,Retained
+Total Length of Bwd Packet,Retained
+Fwd Packet Length Max,Retained
+Fwd Packet Length Min,Retained
+Fwd Packet Length Mean,Retained
+Fwd Packet Length Std,Retained
+Bwd Packet Length Max,Retained
+Bwd Packet Length Min,Retained
+Bwd Packet Length Mean,Retained
+Bwd Packet Length Std,Retained
+Flow Bytes/s,Retained
+Flow Packets/s,Retained
+Flow IAT Mean,Retained
+Flow IAT Std,Retained
+Flow IAT Max,Retained
+Flow IAT Min,Retained
+Fwd IAT Total,Retained
+Fwd IAT Mean,Retained
+Fwd IAT Std,Retained
+Fwd IAT Max,Retained
+Fwd IAT Min,Retained
+Bwd IAT Total,Retained
+Bwd IAT Mean,Retained
+Bwd IAT Std,Retained
+Bwd IAT Max,Retained
+Bwd IAT Min,Retained
+Fwd PSH Flags,Retained
+Bwd PSH Flags,Removed - Constant
+Fwd URG Flags,Removed - Constant
+Bwd URG Flags,Removed - Constant
+Fwd Header Length,Retained
+Bwd Header Length,Retained
+Fwd Packets/s,Retained
+Bwd Packets/s,Retained
+Packet Length Min,Retained
+Packet Length Max,Retained
+Packet Length Mean,Retained
+Packet Length Std,Retained
+Packet Length Variance,Retained
+FIN Flag Count,Retained
+SYN Flag Count,Retained
+RST Flag Count,Retained
+PSH Flag Count,Retained
+ACK Flag Count,Retained
+URG Flag Count,Removed - Constant
+CWE Flag Count,Removed - Constant
+ECE Flag Count,Removed - Constant
+Down/Up Ratio,Retained
+Average Packet Size,Retained
+Fwd Segment Size Avg,Retained
+Bwd Segment Size Avg,Retained
+Fwd Bytes/Bulk Avg,Removed - Constant
+Fwd Packet/Bulk Avg,Removed - Constant
+Fwd Bulk Rate Avg,Removed - Constant
+Bwd Bytes/Bulk Avg,Removed - Constant
+Bwd Packet/Bulk Avg,Retained
+Bwd Bulk Rate Avg,Retained
+Subflow Fwd Packets,Retained
+Subflow Fwd Bytes,Retained
+Subflow Bwd Packets,Removed - Constant
+Subflow Bwd Bytes,Retained
+FWD Init Win Bytes,Retained
+Bwd Init Win Bytes,Retained
+Fwd Act Data Pkts,Retained
+Fwd Seg Size Min,Retained
+Active Mean,Removed - Constant
+Active Std,Removed - Constant
+Active Max,Removed - Constant
+Active Min,Removed - Constant
+Idle Mean,Retained
+Idle Std,Retained
+Idle Max,Retained
+Idle Min,Retained

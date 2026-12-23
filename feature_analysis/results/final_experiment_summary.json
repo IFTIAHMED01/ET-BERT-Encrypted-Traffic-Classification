@@ -1,0 +1,125 @@
+{
+    "project": "Darknet Feature Importance Analysis",
+    "dataset": {
+        "name": "CIC-Darknet2020",
+        "valid_records": 141530,
+        "unique_raw_feature_groups": 117013,
+        "original_numerical_features": 79,
+        "constant_features_removed": 15,
+        "usable_features": 64
+    },
+    "partitioning": {
+        "training_records": 113201,
+        "validation_records": 14167,
+        "testing_records": 14162,
+        "random_seed": 7,
+        "method": "StratifiedGroupKFold"
+    },
+    "feature_selection": {
+        "methods": [
+            "Mutual Information",
+            "Random Forest",
+            "Equal-weight Average Ranking"
+        ],
+        "correlation_threshold": 0.95,
+        "selected_features_per_task": 10,
+        "reduction_from_original_percent": 87.3418,
+        "reduction_from_usable_percent": 84.375,
+        "traffic_top_10": [
+            "Packet Length Mean",
+            "Average Packet Size",
+            "FWD Init Win Bytes",
+            "Flow IAT Max",
+            "Flow IAT Min",
+            "Idle Max",
+            "Flow Duration",
+            "Flow IAT Mean",
+            "Total Length of Fwd Packet",
+            "Fwd Packets/s"
+        ],
+        "application_top_10": [
+            "Dst Port",
+            "Idle Max",
+            "Src Port",
+            "Idle Mean",
+            "Flow IAT Max",
+            "Idle Min",
+            "Flow Duration",
+            "Fwd Packets/s",
+            "Flow IAT Mean",
+            "Fwd IAT Max"
+        ],
+        "common_features": [
+            "Flow Duration",
+            "Flow IAT Max",
+            "Flow IAT Mean",
+            "Fwd Packets/s",
+            "Idle Max"
+        ],
+        "common_feature_count": 5
+    },
+    "random_forest_configuration": {
+        "n_estimators": 100,
+        "max_depth": 20,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "class_weight": "balanced",
+        "random_state": 7,
+        "n_jobs": 4
+    },
+    "random_forest_validation_results": [
+        {
+            "Task": "traffic",
+            "Validation Accuracy (%)": 98.57415119644244,
+            "Macro F1 (%)": 96.84191224748916,
+            "Weighted F1 (%)": 98.57437948536135,
+            "Balanced Accuracy (%)": 96.33614615942903,
+            "Training Time (Seconds)": 14.376230478286743
+        },
+        {
+            "Task": "application",
+            "Validation Accuracy (%)": 90.35787393237807,
+            "Macro F1 (%)": 81.20142257067843,
+            "Weighted F1 (%)": 90.59167506832179,
+            "Balanced Accuracy (%)": 82.99664092117888,
+            "Training Time (Seconds)": 18.0962176322937
+        }
+    ],
+    "feature_selection_results": [
+        {
+            "Task": "traffic",
+            "Original Numerical Features": 79,
+            "Usable Features": 64,
+            "Selected Features": 10,
+            "Reduction from Usable (%)": 84.375,
+            "Reduction from Original (%)": 87.34177215189874,
+            "Highly Correlated Selected Pairs": 1
+        },
+        {
+            "Task": "application",
+            "Original Numerical Features": 79,
+            "Usable Features": 64,
+            "Selected Features": 10,
+            "Reduction from Usable (%)": 84.375,
+            "Reduction from Original (%)": 87.34177215189874,
+            "Highly Correlated Selected Pairs": 2
+        }
+    ],
+    "environment": {
+        "python": "3.13.18",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scikit_learn": "1.6.1",
+        "matplotlib": "3.10.0",
+        "processing": "CPU"
+    },
+    "limitations": [
+        "Dataset-specific feature importance",
+        "Potential port-based shortcuts",
+        "Remaining correlated selected features",
+        "Validation metrics based on all usable features",
+        "Reduced feature subset performance not evaluated",
+        "Capture-level independence not established",
+        "Not an analysis of ET-BERT internal importance"
+    ]
+}

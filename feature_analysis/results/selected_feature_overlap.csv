@@ -1,0 +1,16 @@
+Feature,Traffic Top 10,Application Top 10
+Average Packet Size,True,False
+Dst Port,False,True
+FWD Init Win Bytes,True,False
+Flow Duration,True,True
+Flow IAT Max,True,True
+Flow IAT Mean,True,True
+Flow IAT Min,True,False
+Fwd IAT Max,False,True
+Fwd Packets/s,True,True
+Idle Max,True,True
+Idle Mean,False,True
+Idle Min,False,True
+Packet Length Mean,True,False
+Src Port,False,True
+Total Length of Fwd Packet,True,False

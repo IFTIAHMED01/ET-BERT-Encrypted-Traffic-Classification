@@ -1,0 +1,65 @@
+Feature,Training Median
+Src Port,43570.0
+Dst Port,5355.0
+Protocol,6.0
+Flow Duration,417230.0
+Total Fwd Packet,2.0
+Total Bwd packets,1.0
+Total Length of Fwd Packet,44.0
+Total Length of Bwd Packet,0.0
+Fwd Packet Length Max,34.0
+Fwd Packet Length Min,0.0
+Fwd Packet Length Mean,22.6666666667
+Fwd Packet Length Std,0.0
+Bwd Packet Length Max,0.0
+Bwd Packet Length Min,0.0
+Bwd Packet Length Mean,0.0
+Bwd Packet Length Std,0.0
+Flow Bytes/s,75.71752168045
+Flow Packets/s,7.2687096587
+Flow IAT Mean,207135.0
+Flow IAT Std,14141.1358218968
+Flow IAT Max,411467.0
+Flow IAT Min,162.0
+Fwd IAT Total,252544.0
+Fwd IAT Mean,68419.673374613
+Fwd IAT Std,0.0
+Fwd IAT Max,197173.0
+Fwd IAT Min,70.0
+Bwd IAT Total,0.0
+Bwd IAT Mean,0.0
+Bwd IAT Std,0.0
+Bwd IAT Max,0.0
+Bwd IAT Min,0.0
+Fwd PSH Flags,0.0
+Fwd Header Length,40.0
+Bwd Header Length,16.0
+Fwd Packets/s,4.869817601
+Bwd Packets/s,0.7288555365
+Packet Length Min,0.0
+Packet Length Max,59.0
+Packet Length Mean,28.6666666667
+Packet Length Std,9.237604307
+Packet Length Variance,85.3333333333
+FIN Flag Count,0.0
+SYN Flag Count,0.0
+RST Flag Count,0.0
+PSH Flag Count,0.0
+ACK Flag Count,2.0
+Down/Up Ratio,1.0
+Average Packet Size,33.2857142857
+Fwd Segment Size Avg,22.6666666667
+Bwd Segment Size Avg,0.0
+Bwd Packet/Bulk Avg,0.0
+Bwd Bulk Rate Avg,0.0
+Subflow Fwd Packets,0.0
+Subflow Fwd Bytes,18.0
+Subflow Bwd Bytes,0.0
+FWD Init Win Bytes,913.0
+Bwd Init Win Bytes,0.0
+Fwd Act Data Pkts,1.0
+Fwd Seg Size Min,20.0
+Idle Mean,728125582233660.0
+Idle Std,0.0
+Idle Max,1427726421662018.0
+Idle Min,5646511.0

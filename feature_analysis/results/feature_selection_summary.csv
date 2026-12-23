@@ -1,0 +1,3 @@
+Task,Original Numerical Features,Usable Features,Selected Features,Reduction from Usable (%),Reduction from Original (%),Highly Correlated Selected Pairs
+traffic,79,64,10,84.375,87.34177215189874,1
+application,79,64,10,84.375,87.34177215189874,2
